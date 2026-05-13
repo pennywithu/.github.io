@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penny Coach｜兒童財商 × 正向教養｜品沐文教</title>
+<meta name="description" content="建立孩子一生受用的金錢觀。Penny，全台首位將兒童財商 × 正向教養系統化的陪跑教練。媽媽先改變，孩子就跟著改變。">
+<meta property="og:title" content="Penny Coach｜兒童財商 × 正向教養">
+<meta property="og:description" content="媽媽先改變，孩子就跟著改變。">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-cream: #FAF7F2;
+  --bg-milk: #F0E8DC;
+  --accent-amber: #B8864E;
+  --accent-amber-dark: #9A6E3A;
+  --accent-ginger: #E8A83E;
+  --accent-sage: #A8B5A0;
+  --text-dark: #2C2C2C;
+  --text-soft: #6B6256;
+  --line-soft: rgba(184, 134, 78, 0.18);
+  --shadow-soft: 0 8px 32px rgba(184, 134, 78, 0.08);
+  --shadow-card: 0 12px 40px rgba(76, 60, 40, 0.06);
+  --font-display: 'Playfair Display', 'Noto Serif TC', serif;
+  --font-serif: 'Noto Serif TC', serif;
+  --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  background: var(--bg-cream);
+  line-height: 1.75;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* 導覽列 */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft); padding: 16px 0;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1180px; margin: 0 auto; padding: 0 24px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--accent-amber);
+}
+.nav-logo span { color: var(--text-dark); font-weight: 600; }
+.nav-links { display: flex; gap: 26px; list-style: none; }
+.nav-links a {
+  font-size: 14.5px; color: var(--text-soft);
+  transition: color 0.3s; font-weight: 500;
+}
+.nav-links a:hover { color: var(--accent-amber); }
+.nav-cta {
+  background: var(--accent-amber); color: #fff !important;
+  padding: 10px 22px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--accent-amber-dark); transform: translateY(-1px); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 24px; color: var(--text-dark); }
+@media (max-width: 1020px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links.open {
+    display: flex; position: absolute; top: 64px; left: 0; right: 0;
+    background: var(--bg-cream); flex-direction: column;
+    padding: 24px; gap: 18px; border-bottom: 1px solid var(--line-soft);
+  }
+}
+
+/* HERO */
+.hero {
+  padding: 140px 0 80px; position: relative; overflow: hidden;
+  background:
+    radial-gradient(ellipse at top right, rgba(232, 168, 62, 0.12), transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(168, 181, 160, 0.1), transparent 50%),
+    var(--bg-cream);
+}
+.hero-inner {
+  display: grid; grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px; align-items: center;
+}
+.hero-tag {
+  display: inline-block; padding: 6px 16px;
+  background: rgba(184, 134, 78, 0.1); color: var(--accent-amber);
+  border-radius: 999px; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.1em; margin-bottom: 24px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 52px); font-weight: 700;
+  line-height: 1.3; letter-spacing: 0.02em;
+  color: var(--text-dark); margin-bottom: 24px;
+}
+.hero h1 .accent {
+  color: var(--accent-amber); font-style: italic;
+  font-family: var(--font-display);
+}
+.hero-sub {
+  font-size: 17px; color: var(--text-soft);
+  line-height: 1.9; margin-bottom: 36px; max-width: 520px;
+}
+.hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent-amber); color: #fff !important;
+  padding: 16px 32px; border-radius: 999px;
+  font-size: 16px; font-weight: 500; letter-spacing: 0.05em;
+  transition: all 0.3s; box-shadow: 0 6px 20px rgba(184, 134, 78, 0.25);
+  border: none; cursor: pointer; font-family: inherit;
+}
+.btn-primary:hover {
+  background: var(--accent-amber-dark); transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184, 134, 78, 0.35);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--accent-amber) !important;
+  padding: 16px 32px; border-radius: 999px;
+  font-size: 16px; font-weight: 500;
+  border: 1.5px solid var(--accent-amber);
+  transition: all 0.3s; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--accent-amber); color: #fff !important; }
+.btn-arrow { display: inline-block; transition: transform 0.3s; }
+.btn-primary:hover .btn-arrow,
+.btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+/* Hero 視覺切換器 */
+.hero-switcher {
+  position: absolute; top: 90px; right: 24px; z-index: 10;
+  background: #fff; border-radius: 999px; padding: 4px;
+  box-shadow: var(--shadow-card); display: flex; gap: 4px;
+}
+.hero-switcher button {
+  background: transparent; border: none; padding: 8px 16px;
+  border-radius: 999px; font-family: inherit; font-size: 13px;
+  color: var(--text-soft); cursor: pointer; transition: all 0.3s; font-weight: 500;
+}
+.hero-switcher button.active { background: var(--accent-amber); color: #fff; }
+
+.hero-visual {
+  position: relative; display: flex;
+  justify-content: center; align-items: center;
+  min-height: 480px;
+}
+/* Logo 版 */
+.logo-circle {
+  width: 360px; height: 440px; max-width: 100%;
+  border-radius: 50% / 45%;
+  background:
+    radial-gradient(circle at 20% 30%, #F5C8D8 0%, transparent 35%),
+    radial-gradient(circle at 75% 25%, #D8E0F2 0%, transparent 40%),
+    radial-gradient(circle at 70% 75%, #FCE5C8 0%, transparent 40%),
+    radial-gradient(circle at 25% 80%, #C8E0D8 0%, transparent 40%),
+    linear-gradient(135deg, #FDE9F0 0%, #E5E0F0 50%, #FCE5C8 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 30px 80px rgba(184, 134, 78, 0.15), inset 0 0 40px rgba(255, 255, 255, 0.5);
+  position: relative; animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.logo-circle::before {
+  content: ''; position: absolute; inset: 8px;
+  border-radius: 50% / 45%;
+  border: 1px solid rgba(255, 255, 255, 0.6); pointer-events: none;
+}
+.logo-text-top { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.4em; color: var(--text-dark); margin-bottom: 8px; }
+.logo-p { font-family: var(--font-display); font-size: 140px; font-weight: 700; line-height: 1; color: var(--text-dark); margin: 12px 0; }
+.logo-text-bottom { font-family: var(--font-display); font-size: 22px; letter-spacing: 0.3em; color: var(--text-dark); text-align: center; line-height: 1.4; }
+
+/* 真人照版 */
+.hero-photo-wrap {
+  position: relative; width: 360px; max-width: 100%; display: none;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-photo-frame {
+  aspect-ratio: 4 / 5; border-radius: 200px 200px 16px 16px;
+  overflow: hidden; box-shadow: 0 30px 80px rgba(76, 60, 40, 0.18);
+  position: relative;
+}
+.hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo-frame::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(184, 134, 78, 0.15));
+  pointer-events: none;
+}
+.hero-photo-badge {
+  position: absolute; bottom: -16px; left: -16px;
+  background: var(--accent-ginger); color: var(--text-dark);
+  padding: 14px 22px; border-radius: 999px;
+  font-family: var(--font-display); font-style: italic;
+  font-weight: 600; font-size: 16px;
+  box-shadow: var(--shadow-card); z-index: 2;
+}
+.hero-photo-deco {
+  position: absolute; top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border: 2px solid var(--accent-amber); border-radius: 50%;
+  opacity: 0.4; z-index: -1;
+}
+
+/* 並排版 */
+.hero-dual-wrap { display: none; position: relative; width: 100%; max-width: 440px; height: 460px; }
+.hero-dual-wrap .logo-circle-small {
+  position: absolute; top: 0; right: 0;
+  width: 220px; height: 270px; border-radius: 50% / 45%;
+  background:
+    radial-gradient(circle at 20% 30%, #F5C8D8 0%, transparent 35%),
+    radial-gradient(circle at 75% 25%, #D8E0F2 0%, transparent 40%),
+    radial-gradient(circle at 70% 75%, #FCE5C8 0%, transparent 40%),
+    radial-gradient(circle at 25% 80%, #C8E0D8 0%, transparent 40%),
+    linear-gradient(135deg, #FDE9F0 0%, #E5E0F0 50%, #FCE5C8 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 20px 50px rgba(184, 134, 78, 0.15); z-index: 2;
+}
+.hero-dual-wrap .logo-p-small { font-family: var(--font-display); font-size: 80px; font-weight: 700; line-height: 1; }
+.hero-dual-wrap .logo-text-bottom-small { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.3em; text-align: center; margin-top: 8px; }
+.hero-dual-wrap .photo-small {
+  position: absolute; bottom: 0; left: 0;
+  width: 260px; aspect-ratio: 4 / 5;
+  border-radius: 130px 130px 16px 16px;
+  overflow: hidden; box-shadow: 0 20px 50px rgba(76, 60, 40, 0.18);
+}
+.hero-dual-wrap .photo-small img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero-visual[data-mode="photo"] .logo-circle,
+.hero-visual[data-mode="dual"] .logo-circle { display: none; }
+.hero-visual[data-mode="photo"] .hero-photo-wrap { display: block; }
+.hero-visual[data-mode="dual"] .hero-dual-wrap { display: block; }
+
+.sparkle {
+  position: absolute; color: var(--accent-ginger); opacity: 0.6;
+  animation: twinkle 3s ease-in-out infinite; pointer-events: none;
+}
+.sparkle:nth-child(1) { top: 10%; left: 5%; font-size: 20px; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 70%; left: 8%; font-size: 14px; animation-delay: 1s; }
+.sparkle:nth-child(3) { top: 20%; right: 10%; font-size: 18px; animation-delay: 0.5s; }
+.sparkle:nth-child(4) { top: 60%; right: 5%; font-size: 16px; animation-delay: 1.5s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+@media (max-width: 960px) {
+  .hero { padding: 130px 0 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-cta-group { justify-content: center; }
+  .logo-circle { width: 280px; height: 340px; }
+  .logo-p { font-size: 110px; }
+  .hero-photo-wrap { width: 280px; margin: 0 auto; }
+  .hero-switcher { position: relative; top: 0; right: 0; margin: 0 auto 30px; width: fit-content; }
+  .hero-dual-wrap { margin: 0 auto; height: 380px; max-width: 360px; }
+  .hero-dual-wrap .logo-circle-small { width: 180px; height: 220px; }
+  .hero-dual-wrap .logo-p-small { font-size: 60px; }
+  .hero-dual-wrap .photo-small { width: 220px; }
+}
+
+/* Section 通用 */
+.section { padding: 100px 0; position: relative; }
+.section-alt { background: var(--bg-milk); }
+.section-title-group { text-align: center; margin-bottom: 60px; }
+.section-eyebrow {
+  font-family: var(--font-display); font-size: 13px;
+  letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--accent-amber); margin-bottom: 16px; display: inline-block;
+}
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 40px); font-weight: 700;
+  color: var(--text-dark); margin-bottom: 16px;
+  letter-spacing: 0.02em; line-height: 1.4;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--text-soft);
+  max-width: 680px; margin: 0 auto; line-height: 1.9;
+}
+
+/* 影片 */
+.video-section { background: radial-gradient(ellipse at top, rgba(232, 168, 62, 0.08), transparent 60%), var(--bg-cream); }
+.video-wrapper { max-width: 900px; margin: 0 auto; position: relative; }
+.video-frame {
+  position: relative; padding-bottom: 56.25%; height: 0;
+  border-radius: 20px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(76, 60, 40, 0.18);
+  background: var(--text-dark);
+}
+.video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.video-cta-below { text-align: center; margin-top: 40px; }
+
+/* 適合誰 */
+.who-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+.who-card {
+  background: #fff; padding: 32px; border-radius: 20px;
+  border: 1px solid var(--line-soft); transition: all 0.4s;
+  position: relative; overflow: hidden;
+}
+.who-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--accent-ginger); }
+.who-card-num {
+  font-family: var(--font-display); font-size: 56px; font-weight: 700;
+  color: var(--accent-ginger); opacity: 0.3;
+  position: absolute; top: 16px; right: 24px; line-height: 1;
+}
+.who-card h3 {
+  font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+  color: var(--text-dark); margin-bottom: 14px;
+  line-height: 1.5; padding-right: 50px;
+}
+.who-card p { font-size: 15px; color: var(--text-soft); line-height: 1.9; }
+@media (max-width: 720px) { .who-grid { grid-template-columns: 1fr; } }
+
+/* 關於我 */
+.about-inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; }
+.about-photo { position: relative; }
+.about-photo-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 48% 52% 50% 50% / 42% 45% 55% 58%;
+  overflow: hidden; box-shadow: var(--shadow-card); position: relative;
+}
+.about-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.about-photo-deco {
+  position: absolute; top: -20px; left: -20px;
+  width: 60px; height: 60px;
+  border: 2px solid var(--accent-ginger); border-radius: 50%; opacity: 0.6;
+}
+.about-photo-sig {
+  position: absolute; bottom: 20px; right: 0;
+  font-family: 'Playfair Display', cursive;
+  font-style: italic; font-size: 22px;
+  color: var(--accent-amber);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px 16px; border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+.about-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 36px); font-weight: 700;
+  margin-bottom: 8px; color: var(--text-dark); line-height: 1.4;
+}
+.about-content .name-en {
+  font-family: var(--font-display); font-style: italic;
+  color: var(--accent-amber); font-size: 18px;
+  margin-bottom: 24px; display: block;
+}
+.about-content p { font-size: 16px; color: var(--text-soft); line-height: 2; margin-bottom: 18px; }
+.about-content .quote {
+  border-left: 3px solid var(--accent-ginger);
+  padding: 8px 0 8px 20px; margin: 28px 0;
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 17px; color: var(--text-dark); line-height: 1.8;
+}
+.about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.about-tag {
+  background: rgba(184, 134, 78, 0.08); color: var(--accent-amber);
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 500;
+}
+@media (max-width: 860px) {
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .about-photo-frame { max-width: 340px; margin: 0 auto; }
+}
+
+/* 服務說明 */
+.service-section { background: var(--bg-cream); position: relative; }
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.service-card {
+  background: #fff; border-radius: 24px; padding: 40px 32px;
+  position: relative; border: 1px solid var(--line-soft); transition: all 0.4s;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card); border-color: var(--accent-amber); }
+.service-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-ginger), var(--accent-amber));
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  font-family: var(--font-display); font-size: 26px; font-weight: 700; color: #fff;
+}
+.service-card h3 {
+  font-family: var(--font-serif); font-size: 21px; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 8px;
+}
+.service-card .service-duration {
+  font-size: 13px; color: var(--accent-amber);
+  letter-spacing: 0.1em; margin-bottom: 18px; display: block;
+}
+.service-card p { font-size: 15px; color: var(--text-soft); line-height: 1.9; margin-bottom: 20px; }
+.service-card ul { list-style: none; margin-top: 16px; }
+.service-card li {
+  font-size: 14px; color: var(--text-soft);
+  padding: 8px 0; border-top: 1px dashed var(--line-soft);
+  padding-left: 22px; position: relative;
+}
+.service-card li::before {
+  content: '✓'; position: absolute; left: 0;
+  color: var(--accent-amber); font-weight: 700;
+}
+.service-card.featured {
+  background: linear-gradient(135deg, #FFF8EC, #F5E8D5);
+  border-color: var(--accent-amber); transform: scale(1.02);
+}
+.service-card.featured .service-tag {
+  position: absolute; top: -12px; right: 24px;
+  background: var(--accent-amber); color: #fff;
+  padding: 4px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+}
+@media (max-width: 860px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card.featured { transform: none; }
+}
+
+/* 見證 */
+.testimonial-section {
+  background: linear-gradient(180deg, var(--bg-milk) 0%, var(--bg-cream) 100%);
+  position: relative;
+}
+.testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px; }
+.testimonial-card {
+  background: #fff; border-radius: 20px;
+  padding: 70px 28px 32px; position: relative;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+}
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(76, 60, 40, 0.1);
+}
+.testimonial-avatar {
+  position: absolute; top: -45px; left: 50%; transform: translateX(-50%);
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, #F5E8D5, #FAF7F2);
+  border: 3px solid #fff;
+  box-shadow: 0 8px 24px rgba(184, 134, 78, 0.18);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 28px;
+  color: var(--accent-amber); font-weight: 600;
+}
+.testimonial-name { font-family: var(--font-serif); font-size: 17px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+.testimonial-role { font-size: 13px; color: var(--accent-amber); margin-bottom: 18px; letter-spacing: 0.05em; }
+.testimonial-text { font-size: 14.5px; color: var(--text-soft); line-height: 1.95; text-align: left; }
+.testimonial-text::before {
+  content: '"'; font-family: var(--font-display);
+  font-size: 40px; color: var(--accent-ginger);
+  opacity: 0.4; line-height: 0; vertical-align: -10px; margin-right: 4px;
+}
+@media (max-width: 980px) { .testimonial-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .testimonial-grid { grid-template-columns: 1fr; gap: 60px; } }
+
+.video-testimonial-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 60px; }
+.video-testimonial {
+  position: relative; padding-bottom: 56.25%; height: 0;
+  border-radius: 16px; overflow: hidden;
+  background: var(--text-dark); box-shadow: var(--shadow-card);
+}
+.video-testimonial iframe,
+.video-testimonial-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; }
+.video-testimonial-placeholder {
+  background: linear-gradient(135deg, #6B6256, #4A3F30);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px; text-align: center; padding: 16px;
+}
+@media (max-width: 720px) { .video-testimonial-row { grid-template-columns: 1fr; } }
+
+/* FAQ */
+.faq-section { background: var(--bg-cream); }
+.faq-list { max-width: 820px; margin: 0 auto; }
+.faq-item {
+  background: #fff; border-radius: 16px; margin-bottom: 14px;
+  border: 1px solid var(--line-soft); overflow: hidden; transition: all 0.3s;
+}
+.faq-item:hover { border-color: var(--accent-amber); }
+.faq-question {
+  width: 100%; text-align: left; background: none; border: none;
+  padding: 26px 30px;
+  font-family: var(--font-serif); font-size: 19px; font-weight: 600;
+  color: var(--text-dark); cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; line-height: 1.5;
+}
+.faq-question::after {
+  content: '+'; font-family: var(--font-display);
+  font-size: 32px; color: var(--accent-amber); font-weight: 300;
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.faq-item.open .faq-question::after { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-answer-inner { padding: 0 30px 26px; font-size: 16px; color: var(--text-soft); line-height: 2; }
+.faq-item.open .faq-answer { max-height: 800px; }
+
+/* 免費資源 */
+.resource-section { background: var(--bg-milk); }
+.resource-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 50px; }
+.resource-card {
+  border-radius: 24px; padding: 44px 36px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 280px; position: relative; overflow: hidden; transition: transform 0.4s;
+}
+.resource-card:hover { transform: translateY(-6px); }
+.resource-card.kit { background: linear-gradient(135deg, #F5E5C8 0%, #E8D4B8 100%); color: var(--text-dark); }
+.resource-card.ig { background: linear-gradient(135deg, #B8864E 0%, #9A6E3A 100%); color: #fff; }
+.resource-card h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+.resource-card p { font-size: 15px; line-height: 1.8; margin-bottom: 24px; opacity: 0.85; }
+.resource-card .btn-card {
+  align-self: flex-start; background: var(--text-dark); color: #fff !important;
+  padding: 12px 26px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.resource-card.ig .btn-card { background: #fff; color: var(--accent-amber) !important; }
+.resource-card .btn-card:hover { transform: translateX(4px); }
+.resource-card-deco {
+  position: absolute; font-family: var(--font-display);
+  font-size: 140px; opacity: 0.1;
+  right: -10px; bottom: -40px; line-height: 1; font-weight: 700;
+}
+@media (max-width: 720px) { .resource-grid { grid-template-columns: 1fr; } }
+
+/* Calendly */
+.calendly-section { background: radial-gradient(ellipse at bottom, rgba(232, 168, 62, 0.1), transparent 60%), var(--bg-cream); }
+.calendly-intro { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+.calendly-wrapper {
+  background: #fff; border-radius: 24px; overflow: hidden;
+  box-shadow: var(--shadow-card); max-width: 1000px; margin: 0 auto;
+}
+.calendly-inline-widget { min-width: 320px; height: 720px; }
+@media (max-width: 720px) { .calendly-inline-widget { height: 900px; } }
+
+/* Footer */
+.footer { background: var(--text-dark); color: rgba(255, 255, 255, 0.7); padding: 60px 0 30px; }
+.footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand-name {
+  font-family: var(--font-display); font-size: 22px;
+  color: #fff; margin-bottom: 12px; letter-spacing: 0.08em;
+}
+.footer-brand-name span { color: var(--accent-ginger); }
+.footer-brand-desc { font-size: 14px; line-height: 1.9; max-width: 320px; }
+.footer-col h4 { font-size: 14px; color: #fff; margin-bottom: 16px; letter-spacing: 0.1em; font-weight: 600; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { font-size: 14px; color: rgba(255, 255, 255, 0.65); transition: color 0.3s; }
+.footer-col a:hover { color: var(--accent-ginger); }
+
+/* Footer 社群圖示 */
+.footer-social-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 14px;
+}
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.social-icons a:hover {
+  background: var(--accent-ginger);
+  color: var(--text-dark);
+  transform: translateY(-3px);
+  border-color: var(--accent-ginger);
+}
+.social-icons svg { width: 20px; height: 20px; }
+.footer-quick-links { list-style: none; padding: 0; }
+.footer-quick-links li { margin-bottom: 8px; }
+.footer-quick-links a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s;
+}
+.footer-quick-links a:hover { color: var(--accent-ginger); }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+  font-size: 13px; color: rgba(255, 255, 255, 0.5);
+}
+@media (max-width: 720px) { .footer-inner { grid-template-columns: 1fr; gap: 32px; } }
+
+/* 滾動進場動畫 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ========== 影片標題下方 4 個能力標籤 ========== */
+.capability-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.capability-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.capability-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-amber);
+  border: 1px solid var(--line-soft);
+  transition: all 0.3s;
+}
+.capability-icon svg { width: 28px; height: 28px; }
+.capability-item:hover .capability-icon {
+  background: var(--accent-amber);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(184, 134, 78, 0.25);
+}
+.capability-label {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+@media (max-width: 640px) {
+  .capability-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+/* ========== 差別對比區塊 ========== */
+.difference-section {
+  background:
+    linear-gradient(180deg, var(--bg-cream) 0%, #F5EFE4 100%);
+  position: relative;
+}
+.difference-inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.difference-photo {
+  position: relative;
+}
+.difference-photo-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px 24px 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+.difference-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.difference-photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(184, 134, 78, 0.1));
+}
+.difference-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.difference-list li {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  align-items: flex-start;
+}
+.difference-list li:last-child { border-bottom: none; }
+.diff-check {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-ginger), var(--accent-amber));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.diff-text {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.85;
+}
+.diff-text strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+@media (max-width: 860px) {
+  .difference-inner { grid-template-columns: 1fr; gap: 40px; }
+  .difference-photo-frame { max-width: 340px; margin: 0 auto; }
+}
+
+/* ========== Email 訂閱大區塊 ========== */
+.subscribe-section {
+  background: var(--bg-milk);
+  padding: 100px 0;
+}
+.subscribe-card {
+  background:
+    radial-gradient(ellipse at top right, rgba(255, 255, 255, 0.15), transparent 50%),
+    linear-gradient(135deg, #E8A87C 0%, #D88564 100%);
+  border-radius: 32px;
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 50px;
+  align-items: center;
+  box-shadow: 0 30px 80px rgba(216, 133, 100, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+.subscribe-photo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.subscribe-photo-glow {
+  position: absolute;
+  width: 105%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  z-index: 0;
+}
+.subscribe-photo-glow::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.subscribe-photo-frame {
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 70%);
+}
+.subscribe-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.subscribe-content {
+  color: #fff;
+}
+.subscribe-title {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 700;
+  color: #fff;
+  margin: 14px 0 18px;
+  line-height: 1.35;
+}
+.subscribe-desc {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+.kit-embed-zone {
+  margin-bottom: 18px;
+}
+.subscribe-form {
+  display: flex;
+  gap: 0;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  flex-wrap: nowrap;
+}
+.subscribe-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text-dark);
+  min-width: 0;
+}
+.subscribe-form button {
+  background: var(--text-dark);
+  color: #fff;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.subscribe-form button:hover { background: #1a1a1a; }
+.subscribe-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 8px;
+}
+@media (max-width: 860px) {
+  .subscribe-card {
+    grid-template-columns: 1fr;
+    padding: 44px 28px;
+    gap: 30px;
+    text-align: center;
+  }
+  .subscribe-photo-frame { max-width: 260px; }
+  .subscribe-meta { justify-content: center; }
+  .subscribe-form { flex-direction: column; padding: 12px; border-radius: 20px; gap: 8px; }
+  .subscribe-form input { width: 100%; padding: 12px 16px; }
+  .subscribe-form button { width: 100%; padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 導覽列 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">P <span>· Penny Coach</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#video">招生講座</a></li>
+      <li><a href="#who">適合誰</a></li>
+      <li><a href="#about">關於我</a></li>
+      <li><a href="#service">服務說明</a></li>
+      <li><a href="#testimonial">學員見證</a></li>
+      <li><a href="#faq">常見問答</a></li>
+      <li><a href="#booking" class="nav-cta">免費預約</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <span class="sparkle">✦</span>
+  <span class="sparkle">✧</span>
+  <span class="sparkle">✦</span>
+  <span class="sparkle">✧</span>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="hero-tag">RICH CHILD · 兒童財商陪跑</span>
+      <h1>建立孩子<br>一生受用的<span class="accent">金錢觀</span></h1>
+      <p class="hero-sub">
+        媽媽先改變，孩子就跟著改變。<br>
+        全台首位將「兒童財商 × 正向教養」系統化實作的教學陪跑教練，<br>
+        陪你一步步打造家裡的金錢文化。
+      </p>
+      <div class="hero-cta-group">
+        <a href="https://phmonenycoach.kit.com/6bf2f22ba9" class="btn-primary" target="_blank" rel="noopener">
+          領取免費資源 <span class="btn-arrow">→</span>
+        </a>
+        <a href="#video" class="btn-secondary">
+          觀看免費講座 <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="logo-circle">
+        <div class="logo-text-top">RICH CHILD</div>
+        <div class="logo-p">P</div>
+        <div class="logo-text-bottom">PENNY<br>COACH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 影片區 -->
+<section class="section video-section" id="video">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">FREE WEBINAR</span>
+      <h2 class="section-title">免費公開課：3 個月打造親子財商教養系統</h2>
+      <p class="section-subtitle">
+        獨家直播內容，拆解兒童財商教育的三個秘密。<br>
+        從不知道怎麼教，到能陪孩子養成會思考、會分配、會負責的金錢習慣。
+      </p>
+      <div class="capability-row">
+        <div class="capability-item">
+          <div class="capability-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="capability-label">財商底層邏輯</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/></svg>
+          </div>
+          <div class="capability-label">年齡引導路徑</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="capability-label">家庭溝通模板</div>
+        </div>
+        <div class="capability-item">
+          <div class="capability-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 7l8 5 8-5-8-5z"/><path d="M4 17l8 5 8-5"/><path d="M4 12l8 5 8-5"/></svg>
+          </div>
+          <div class="capability-label">系統化實作步驟</div>
+        </div>
+      </div>
+    </div>
+    <div class="video-wrapper reveal">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/W7oZalroizM?si=2Px-2NA-6WxtSKvJ"
+          title="Penny Coach 免費公開課"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-cta-below">
+        <a href="#booking" class="btn-primary">
+          看完想免費預約聊聊怎麼開啟 <span class="btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 適合誰（影片後）-->
+<section class="section section-alt" id="who">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">WHO THIS IS FOR</span>
+      <h2 class="section-title">這場教學適合誰呢？</h2>
+      <p class="section-subtitle">
+        如果你符合以下任一情況，這場陪跑可能就是你正在找的解答。
+      </p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <div class="who-card-num">01</div>
+        <h3>想教孩子金錢觀，<br>但不知道從幾歲開始</h3>
+        <p>擔心孩子太小聽不懂，怕錯過關鍵時期，結果反而停在原地不敢教、不敢談。我幫你整理出清楚的年齡引導方式，安心啟動第一步。</p>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-card-num">02</div>
+        <h3>試過教孩子理財，<br>但一直沒辦法持續</h3>
+        <p>買過書、看過影片、聊過紅包，孩子卻沒有改變、自己也撐不下去。我教你輕鬆建立孩子財商，同時養成情商與品格。</p>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-card-num">03</div>
+        <h3>沒學過理財，<br>但不想讓孩子走過你的路</h3>
+        <p>從小沒人教我們財商，或許曾經對錢很焦慮，但你希望這一代開始不同。從自己出發，給孩子更自由的選擇力。</p>
+      </div>
+      <div class="who-card reveal">
+        <div class="who-card-num">04</div>
+        <h3>常為孩子的用錢行為困擾，<br>卻找不到溝通方式</h3>
+        <p>一談錢就變爭執，講道理孩子也聽不進去。教你用溫和卻有力量的對話，傳遞價值觀同時拉近親子距離。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 關於我（適合誰之後）-->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">ABOUT PENNY</span>
+      <h2 class="section-title">聽起來很棒嗎？我也可以幫助你...</h2>
+    </div>
+    <div class="about-inner">
+      <div class="about-photo reveal">
+        <div class="about-photo-deco"></div>
+        <div class="about-photo-frame">
+          <img src="assets/penny-yellow.jpg" alt="Penny｜兒童財商陪跑教練">
+        </div>
+        <span class="about-photo-sig">Penny</span>
+      </div>
+      <div class="about-content reveal">
+        <h2>Hello，我是 Penny</h2>
+        <span class="name-en">Family Money Relationship Coach</span>
+        <p>
+          全台首位將「兒童財商 × 正向教養」系統化實作的教學陪跑教練，同時擁有 PDA 正向教養國際認證講師資格。
+        </p>
+        <p>
+          過去我曾任職於五星級飯店與外商科技公司，累積 8 年以上網路輔導創業與教育訓練經驗，並擁有股票與房地產的實戰背景。但最重要的身份，是一位每天都在學習如何陪伴孩子成長的媽媽。
+        </p>
+        <p>
+          我從自己「不知道怎麼開始教孩子理財」，一路走到創建出一套讓超過百位家長親身實踐、並親眼看見孩子行為與家庭思維轉變的陪跑系統。
+        </p>
+        <div class="quote">
+          「金錢教育，不只是理財技巧，<br>而是親子共同拿下選擇力與幸福力的根基。」
+        </div>
+        <div class="about-tags">
+          <span class="about-tag">PDA 正向教養國際認證講師</span>
+          <span class="about-tag">品沐文教創辦人</span>
+          <span class="about-tag">8 年教育訓練經驗</span>
+          <span class="about-tag">兩個孩子的媽媽</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 差別對比區塊 -->
+<section class="section difference-section" id="difference">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">WHAT MAKES US DIFFERENT</span>
+      <h2 class="section-title">Penny 的兒童財商陪跑<br>與外面的兒童財商課程有何不同？</h2>
+      <p class="section-subtitle">
+        市面上很多財商課程都聚焦在「教孩子認識錢」，<br>
+        但真正的改變是從整個家庭的金錢文化開始的。
+      </p>
+    </div>
+    <div class="difference-inner">
+      <div class="difference-photo reveal">
+        <div class="difference-photo-frame">
+          <img src="assets/penny-red.jpg" alt="Penny Coach">
+        </div>
+      </div>
+      <ul class="difference-list reveal">
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>一般課程只教孩子「認識錢」，</strong>但這套陪跑教你「家庭文化、親子對話、實作落地」的完整系統。</span>
+        </li>
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>不只是給你影片自學，</strong>而是有「系統化陪跑」＋「客製化指導」＋「每週覆盤回饋」，讓你不會半途而廢。</span>
+        </li>
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>不只談技巧，更先處理媽媽自己的金錢創傷，</strong>因為孩子是看媽媽怎麼活、不是聽媽媽怎麼說。</span>
+        </li>
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>提供實用模板、對話腳本、年齡引導表，</strong>不讓你只停留在概念，而是邊聽邊用、立刻就能在家裡實作。</span>
+        </li>
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>結合正向教養與行為經濟學，</strong>用孩子能理解的方式建立金錢觀，不是教他「省錢」，而是教他「會選擇」。</span>
+        </li>
+        <li>
+          <span class="diff-check">✓</span>
+          <span class="diff-text"><strong>有社群、有夥伴、有長期陪伴，</strong>媽媽不再孤單，找到一群一樣為孩子努力的家庭一起走。</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 服務說明 -->
+<section class="section service-section" id="service">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">HOW I CAN HELP</span>
+      <h2 class="section-title">我能怎麼陪伴你</h2>
+      <p class="section-subtitle">
+        從免費公開課到 12 週深度陪跑 + 3 個月延伸陪伴，<br>
+        三個入口，依照你目前的狀態選擇最適合的開始。
+      </p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">1</div>
+        <h3>免費公開課</h3>
+        <span class="service-duration">第一步 · 線上講座</span>
+        <p>用一場講座完整拆解：為什麼大多數親子財商教養都失敗、3 個你能立刻做的轉變。</p>
+        <ul>
+          <li>家庭財商環境建立</li>
+          <li>正向金錢語言系統</li>
+          <li>零用錢分配實作</li>
+          <li>富小孩思維養成</li>
+        </ul>
+      </div>
+      <div class="service-card featured reveal">
+        <span class="service-tag">最熱門</span>
+        <div class="service-icon">2</div>
+        <h3>12 週陪跑系統</h3>
+        <span class="service-duration">12 週學習 + 3 個月延伸陪伴</span>
+        <p>從家庭文化到孩子實作，完整重建家裡的金錢關係。超過百位媽媽親身實踐，孩子行為與家庭思維同步轉變。</p>
+        <ul>
+          <li>客製化年齡引導方案</li>
+          <li>每週一對一陪跑回饋</li>
+          <li>家庭溝通實戰演練</li>
+          <li>媽媽社群互助學習</li>
+          <li>結業後 3 個月延伸陪伴</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">3</div>
+        <h3>免費 30 分鐘諮詢</h3>
+        <span class="service-duration">適合你嗎？先聊聊</span>
+        <p>一對一聊聊你家的狀況。我會告訴你 12 週陪跑系統適不適合你，沒有推銷壓力。</p>
+        <ul>
+          <li>了解你目前的家庭狀況</li>
+          <li>釐清你最在意的困擾</li>
+          <li>給你具體的下一步建議</li>
+          <li>誠實評估是否合適</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 學員見證 -->
+<section class="section testimonial-section" id="testimonial">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">STUDENT STORIES</span>
+      <h2 class="section-title">學員溫暖分享</h2>
+      <p class="section-subtitle">
+        媽媽們真實的轉變故事，從「不敢教」到「孩子主動問」。
+      </p>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">M</div>
+        <div class="testimonial-name">Mandy</div>
+        <div class="testimonial-role">兩個孩子的媽媽</div>
+        <p class="testimonial-text">
+          那時剛生完二寶，對自己的金錢管理感到薄弱，缺乏自信。沛欣的溫暖讓我倍感安心，她說「妳一定會成長的，也能成為自己都羨慕的自己」，這讓我對未來充滿希望。
+        </p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">媛</div>
+        <div class="testimonial-name">媛</div>
+        <div class="testimonial-role">5、6 歲孩子的媽媽</div>
+        <p class="testimonial-text">
+          最喜歡教練課可以無限地回播和複習，每次聽都會有不同的 A-ha moment！12 週過後，5、6 歲孩子就能自主安排零用錢，從大手大腳到精打細算。
+        </p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">朵</div>
+        <div class="testimonial-name">朵</div>
+        <div class="testimonial-role">嬰幼兒媽媽</div>
+        <p class="testimonial-text">
+          雖然名稱是兒童財商課程，但內容不僅止於用在孩子，包含家庭財務規劃、退休生活提早規劃等等。所舉的例子也都很淺顯易懂，讓我收穫滿滿。
+        </p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">涵</div>
+        <div class="testimonial-name">小涵</div>
+        <div class="testimonial-role">兒童財商學員</div>
+        <p class="testimonial-text">
+          當初是希望讓孩子早些建立金錢觀，沒想到這不僅僅是一場財商學習，更是一次對自我成長的探索。這堂課讓我明白，父母的成長與孩子的成長同樣重要。
+        </p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">E</div>
+        <div class="testimonial-name">Elaine</div>
+        <div class="testimonial-role">三個孩子的媽媽</div>
+        <p class="testimonial-text">
+          開始課程幾個月後，孩子已經漸漸不再吵著要買東西。兒子在目標設定與延遲滿足上獲得成就感，他自豪地告訴我，自己是「存錢高手」，因為能忍住不花掉。
+        </p>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-avatar">家</div>
+        <div class="testimonial-name">家庭學員</div>
+        <div class="testimonial-role">學齡兒媽媽</div>
+        <p class="testimonial-text">
+          自從參加課程後，我們家開始熱衷於討論金錢、投資和未來。與大兒子的對話也變得更有深度，能輕鬆地談論金錢話題。沛欣真的是我收到的最大禮物。
+        </p>
+      </div>
+    </div>
+
+    <!-- 影片見證 -->
+    <div class="section-title-group" style="margin-top: 90px;">
+      <span class="section-eyebrow">VIDEO TESTIMONIALS</span>
+      <h2 class="section-title">學員影片見證</h2>
+    </div>
+    <div class="video-testimonial-row">
+      <div class="video-testimonial reveal">
+        <iframe
+          src="https://www.youtube.com/embed/RHB5T4iuqHI?si=GgZ_2Si1kRehkVPv"
+          title="學員影片見證 1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-testimonial reveal">
+        <iframe
+          src="https://www.youtube.com/embed/L2Au5PKd8hg?si=O1Vw5IuZg_qWpLFf"
+          title="學員影片見證 2"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">FAQ</span>
+      <h2 class="section-title">預約前常見問答</h2>
+      <p class="section-subtitle">
+        媽媽們最常問我的問題，先在這裡幫你解答。
+      </p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">三十分鐘免費討論聊聊會推銷課程嗎？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            不會。這 30 分鐘的目的是讓我了解你家的狀況，幫你釐清下一步該怎麼走。如果評估後我的陪跑系統不適合你，我會直接告訴你，並推薦你其他資源。誠實的對話比成交更重要。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">我的孩子還太小（或太大），現在開始來得及嗎？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            2 歲到青少年都有適合的引導方式。財商教育不是「教幾歲開始才對」，而是「用什麼方式引導每個年齡」。我的方法會根據你家孩子的年齡客製化，從生活對話開始，不需要孩子配合上課。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">我自己對理財也沒信心，可以跟上嗎？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            完全可以。事實上，超過七成的媽媽加入時都這樣告訴我。陪跑系統的設計就是「媽媽先改變，孩子就跟著改變」，我們會從你自己的金錢關係先梳理起，你不需要先變成理財專家。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">先生 / 家人不支持我學財商怎麼辦？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            這是很多媽媽會遇到的狀況。我的方法不需要先說服家人，而是從你自己的小行動開始，讓家人「看見改變」自然會支持。許多學員都是先生看到孩子的轉變後反而變成最大粉絲。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">課程時程多久？包含哪些內容？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <strong>12 週深度學習 + 3 個月延伸陪伴（總計約 6 個月一路有我陪你）</strong>，為「高效團體教練課」，包含：<br><br>
+            ・完整線上課程（轉職關鍵內容、模板、資源）<br>
+            ・每月 4 堂線上 QA 直播（附回放影片）<br>
+            ・學員專屬私密社團交流與分享<br>
+            ・親子財商教養目標與行動規劃<br>
+            ・教練親自優化行動與覆盤（不限次數）<br>
+            ・客製化討論不同家庭親子教養和財商策略<br>
+            ・3 個月親子財商行動紀錄表，追蹤每一步成效
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">線上課程有哪些內容？怎麼上課？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            課程設計為每週一個親子財商教育主題，包含財商底層邏輯的解析、不同年齡孩子怎麼循序漸進討論、家庭生活如何落實。皆已錄製完成，可不限次數重複觀看，邊看邊實作，提高家庭習慣建立成功率。<br><br>
+            課程放在知名平台上，很好使用，你可以按照自己的時間，隨時學習，反覆觀看，手機、平板、電腦都方便觀看。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">請問有哪些支付方式？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            可以使用刷卡、刷卡零利率分期、ATM 轉帳、銀角零卡（聯絡客服 LINE 申請）等方式。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">購買說明會有提供發票嗎？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            如有需要，我們提供紙本收據。
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">可以退款嗎？</button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            本課程為資訊產品，當你付款登入後，就可以看到所有的內容和立即有我們的陪伴，所以無法退款。但是我相信課程可以帶給你的轉變與價值遠高於課程的價格，而且很多已經加入的學員都覺得物超所值，已經開始與孩子和家庭建立很棒的財商環境與行動。<br><br>
+            如果你想在購買前確定課程適不適合你，可以在官方 LINE 預約討論或寫信給我：<a href="mailto:penny@richchild.net" style="color: var(--accent-amber); text-decoration: underline;">penny@richchild.net</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 免費資源 / Email 訂閱大區塊 -->
+<section class="section subscribe-section" id="resource">
+  <div class="container">
+    <div class="subscribe-card reveal">
+      <div class="subscribe-photo">
+        <div class="subscribe-photo-glow"></div>
+        <div class="subscribe-photo-frame">
+          <img src="assets/penny-yellow-soft.png" alt="Penny Coach">
+        </div>
+      </div>
+      <div class="subscribe-content">
+        <span class="section-eyebrow" style="color: rgba(255,255,255,0.85);">FREE RESOURCES</span>
+        <h2 class="subscribe-title">免費領取：<br>媽媽財商陪跑起步包</h2>
+        <p class="subscribe-desc">
+          完整年齡引導表、家庭對話模板、零用錢規劃實作 PDF。<br>
+          現在加入名單，馬上就能下載運用喔！
+        </p>
+
+        <!-- Kit 簡約嵌入表單（送出後 Email 進 Penny 名單） -->
+        <div class="kit-embed-zone">
+          <form
+            action="https://app.kit.com/forms/6bf2f22ba9/subscriptions"
+            method="post"
+            class="subscribe-form"
+            data-sv-form="6bf2f22ba9"
+            data-uid="6bf2f22ba9"
+            data-format="inline"
+            target="_blank">
+            <input
+              type="email"
+              name="email_address"
+              placeholder="輸入你的 Email"
+              required
+              aria-label="Email">
+            <button type="submit">送出！我要免費領取 →</button>
+          </form>
+        </div>
+
+        <div class="subscribe-meta">
+          <span>🔒 我會保護你的隱私，不發送垃圾信</span>
+          <span>·</span>
+          <a href="https://www.instagram.com/light_richchild" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.85); text-decoration: underline;">或先到 IG 認識我</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Calendly -->
+<section class="section calendly-section" id="booking">
+  <div class="container">
+    <div class="section-title-group calendly-intro">
+      <span class="section-eyebrow">FREE CONSULTATION</span>
+      <h2 class="section-title">如果你還想三個月建立<br>親子間的財商習慣與環境</h2>
+      <p class="section-subtitle">
+        歡迎直接點選你可以的時段，免費預約親子財商的藍圖時間，<br>
+        一對一聊聊你們家的狀況。<br>
+        沒有合適的時段請<a href="https://www.instagram.com/light_richchild/" target="_blank" rel="noopener" style="color: var(--accent-amber); text-decoration: underline; font-weight: 500;">私訊我們 IG</a>。
+      </p>
+    </div>
+    <div class="calendly-wrapper reveal">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/phliu0506/30min?hide_landing_page_details=1&hide_gdpr_banner=1" style="min-width:320px;height:720px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">P <span>· Penny Coach</span></div>
+        <p class="footer-brand-desc">
+          品沐文教工作室<br>
+          兒童財商 × 正向教養 · 家庭金錢關係陪跑教練
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>網站導覽</h4>
+        <ul>
+          <li><a href="#video">招生講座</a></li>
+          <li><a href="#about">關於我</a></li>
+          <li><a href="#service">服務說明</a></li>
+          <li><a href="#testimonial">學員見證</a></li>
+          <li><a href="#booking">預約諮詢</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>聯繫 Penny</h4>
+        <p class="footer-social-desc">在這些平台找到我</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/light_richchild" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="https://lin.ee/zXGqWsV" target="_blank" rel="noopener" aria-label="LINE">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@%E5%85%92%E7%AB%A5%E8%B2%A1%E5%95%86%E6%95%99%E7%B7%B4Penny" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a href="mailto:penny@richchild.net" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </a>
+        </div>
+        <ul class="footer-quick-links">
+          <li><a href="https://phmonenycoach.kit.com/6bf2f22ba9" target="_blank" rel="noopener">免費資源下載 →</a></li>
+          <li><a href="https://calendly.com/phliu0506/30min" target="_blank" rel="noopener">Calendly 預約 →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 品沐文教工作室 Pinmu Cultural Education Studio. All rights reserved.</div>
+      <div>Designed with warmth for mothers.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+});
+</script>
+
+</body>
+</html>
