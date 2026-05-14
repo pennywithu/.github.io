@@ -141,6 +141,51 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.9; margin-bottom: 36px; max-width: 520px;
 }
 .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* Hero 三組數字 */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 700;
+  color: var(--accent-amber);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.hero-stat-num span {
+  font-size: 0.6em;
+  color: var(--accent-ginger);
+  margin-left: 2px;
+}
+.hero-stat-label {
+  font-size: 13px;
+  color: var(--text-soft);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+.hero-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--line-soft);
+}
+@media (max-width: 640px) {
+  .hero-stats {
+    gap: 18px;
+    justify-content: center;
+  }
+  .hero-stat-divider { height: 30px; }
+}
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--accent-amber); color: #fff !important;
@@ -754,6 +799,205 @@ a { color: inherit; text-decoration: none; }
   .difference-photo-frame { max-width: 340px; margin: 0 auto; }
 }
 
+/* ========== 學員見證 V2（Before/After + 截圖燈箱）========== */
+.testimonial-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 50px;
+}
+.testimonial-v2 {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s, box-shadow 0.4s;
+  border: 1px solid var(--line-soft);
+}
+.testimonial-v2:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(76, 60, 40, 0.1);
+}
+.t-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+.t-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5E8D5, #FAF7F2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--accent-amber);
+  font-weight: 600;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(184, 134, 78, 0.15);
+}
+.t-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+.t-role {
+  font-size: 12px;
+  color: var(--accent-amber);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.t-before, .t-after {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.t-before {
+  background: rgba(168, 181, 160, 0.08);
+}
+.t-after {
+  background: rgba(232, 168, 62, 0.1);
+}
+.t-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.t-label-before {
+  background: rgba(168, 181, 160, 0.25);
+  color: #6B7A60;
+}
+.t-label-after {
+  background: rgba(232, 168, 62, 0.25);
+  color: var(--accent-amber-dark);
+}
+.t-before p, .t-after p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-soft);
+  margin: 0;
+}
+.t-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.t-tag {
+  font-size: 12px;
+  color: var(--accent-amber);
+  background: rgba(184, 134, 78, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.t-screenshot-btn {
+  margin-top: 16px;
+  background: transparent;
+  border: 1px solid var(--line-soft);
+  color: var(--accent-amber);
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+.t-screenshot-btn:hover {
+  background: var(--accent-amber);
+  color: #fff;
+  border-color: var(--accent-amber);
+}
+@media (max-width: 980px) {
+  .testimonial-grid-v2 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .testimonial-grid-v2 { grid-template-columns: 1fr; }
+}
+
+/* ========== 截圖燈箱 ========== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(44, 44, 44, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: lightboxFade 0.3s ease;
+}
+.lightbox.active {
+  display: flex;
+}
+@keyframes lightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lightbox-content {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+.lightbox-name {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--accent-amber);
+  font-weight: 600;
+  padding: 8px 12px 14px;
+  letter-spacing: 0.05em;
+}
+.lightbox-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+#lightboxImg {
+  width: 100%;
+  height: auto;
+  max-height: calc(90vh - 80px);
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+}
+
 /* ========== Email 訂閱大區塊 ========== */
 .subscribe-section {
   background: var(--bg-milk);
@@ -897,8 +1141,8 @@ a { color: inherit; text-decoration: none; }
       <li><a href="#video">招生講座</a></li>
       <li><a href="#who">適合誰</a></li>
       <li><a href="#about">關於我</a></li>
-      <li><a href="#service">服務說明</a></li>
       <li><a href="#testimonial">學員見證</a></li>
+      <li><a href="#service">服務說明</a></li>
       <li><a href="#faq">常見問答</a></li>
       <li><a href="#booking" class="nav-cta">免費預約</a></li>
     </ul>
@@ -922,6 +1166,22 @@ a { color: inherit; text-decoration: none; }
         全台首位將「兒童財商 × 正向教養」系統化實作的教學陪跑教練，<br>
         陪你一步步打造家裡的金錢文化。
       </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">500<span>+</span></div>
+          <div class="hero-stat-label">諮詢影響家庭</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1,000<span>+</span></div>
+          <div class="hero-stat-label">免費資源下載</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8<span>年</span></div>
+          <div class="hero-stat-label">輔導創業實戰</div>
+        </div>
+      </div>
       <div class="hero-cta-group">
         <a href="https://phmonenycoach.kit.com/6bf2f22ba9" class="btn-primary" target="_blank" rel="noopener">
           領取免費資源 <span class="btn-arrow">→</span>
@@ -1120,6 +1380,211 @@ a { color: inherit; text-decoration: none; }
   </div>
 </section>
 
+<!-- 學員見證（前移到差別對比之後、服務說明之前）-->
+<section class="section testimonial-section" id="testimonial">
+  <div class="container">
+    <div class="section-title-group">
+      <span class="section-eyebrow">STUDENT STORIES</span>
+      <h2 class="section-title">真實的轉變，從這裡開始</h2>
+      <p class="section-subtitle">
+        媽媽們的 Before &amp; After，<br>
+        從「不敢談錢」到「孩子主動規劃零用錢」的具體轉變。
+      </p>
+    </div>
+
+    <div class="testimonial-grid-v2">
+      <!-- Mandy -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">M</div>
+          <div>
+            <div class="t-name">Mandy</div>
+            <div class="t-role">兩個孩子的媽媽</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「對金錢管理薄弱，缺乏自信，連跟人討論財務都不會。先生擔心我沒毅力堅持。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「先生看到我的轉變，從擔心變成支持。我成為自己都羨慕的自己。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#自信建立</span>
+          <span class="t-tag">#家庭支持</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/mandy.jpg" data-name="Mandy">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+
+      <!-- 媛 -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">媛</div>
+          <div>
+            <div class="t-name">媛</div>
+            <div class="t-role">5、6 歲孩子的媽媽</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「不知道從幾歲開始教孩子理財，怕說了孩子聽不懂、自己也撐不下去。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「12 週後，5、6 歲孩子能自主安排零用錢，從大手大腳到精打細算。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#孩子主動規劃</span>
+          <span class="t-tag">#年齡引導</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/yuan.jpg" data-name="媛">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+
+      <!-- Elaine -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">E</div>
+          <div>
+            <div class="t-name">Elaine</div>
+            <div class="t-role">三個孩子的媽媽</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「孩子常吵著要買東西，連 3 歲妹妹也情緒反彈，講道理也聽不進去。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「兒子自豪說自己是『存錢高手』。3 歲妹妹也能理解資產不足時不能衝動購物。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#購買行為改變</span>
+          <span class="t-tag">#延遲滿足</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/elaine.jpg" data-name="Elaine">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+
+      <!-- 小涵 -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">涵</div>
+          <div>
+            <div class="t-name">小涵</div>
+            <div class="t-role">兒童財商學員</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「以為是教孩子的課，自己只是輔助。當媽後感到迷失，把精力都放在家庭。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「明白父母的成長與孩子同樣重要，找回初心，在親子關係中找到新平衡。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#媽媽自我成長</span>
+          <span class="t-tag">#親職覺察</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/xiaohan.jpg" data-name="小涵">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+
+      <!-- 朵 -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">朵</div>
+          <div>
+            <div class="t-name">朵</div>
+            <div class="t-role">嬰幼兒媽媽</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「以為兒童財商只是教孩子認識錢，覺得跟自己的家庭財務沒關係。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「課程連結到家庭財務規劃和退休規劃，整個家庭金錢觀都升級。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#家庭財務升級</span>
+          <span class="t-tag">#長期規劃</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/duo.jpg" data-name="朵">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+
+      <!-- 家庭學員 -->
+      <div class="testimonial-v2 reveal">
+        <div class="t-header">
+          <div class="t-avatar">家</div>
+          <div>
+            <div class="t-name">家庭學員</div>
+            <div class="t-role">學齡兒媽媽</div>
+          </div>
+        </div>
+        <div class="t-before">
+          <span class="t-label t-label-before">Before</span>
+          <p>「家裡從來不討論錢，覺得是禁忌話題。與孩子對話也缺乏深度。」</p>
+        </div>
+        <div class="t-after">
+          <span class="t-label t-label-after">After</span>
+          <p>「全家熱衷討論金錢、投資和未來。與大兒子的對話有深度，能輕鬆談錢。」</p>
+        </div>
+        <div class="t-tags">
+          <span class="t-tag">#家庭對話品質</span>
+          <span class="t-tag">#金錢開放討論</span>
+        </div>
+        <button class="t-screenshot-btn" data-img="assets/testimonials/family.jpg" data-name="家庭學員">
+          📷 看 LINE 原文截圖
+        </button>
+      </div>
+    </div>
+
+    <!-- 影片見證 -->
+    <div class="section-title-group" style="margin-top: 90px;">
+      <span class="section-eyebrow">VIDEO TESTIMONIALS</span>
+      <h2 class="section-title">學員影片見證</h2>
+    </div>
+    <div class="video-testimonial-row">
+      <div class="video-testimonial reveal">
+        <iframe
+          src="https://www.youtube.com/embed/RHB5T4iuqHI?si=GgZ_2Si1kRehkVPv"
+          title="學員影片見證 1"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+      <div class="video-testimonial reveal">
+        <iframe
+          src="https://www.youtube.com/embed/L2Au5PKd8hg?si=O1Vw5IuZg_qWpLFf"
+          title="學員影片見證 2"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 截圖燈箱 -->
+<div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-name" id="lightboxName"></div>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
 <!-- 服務說明 -->
 <section class="section service-section" id="service">
   <div class="container">
@@ -1169,94 +1634,6 @@ a { color: inherit; text-decoration: none; }
           <li>給你具體的下一步建議</li>
           <li>誠實評估是否合適</li>
         </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 學員見證 -->
-<section class="section testimonial-section" id="testimonial">
-  <div class="container">
-    <div class="section-title-group">
-      <span class="section-eyebrow">STUDENT STORIES</span>
-      <h2 class="section-title">學員溫暖分享</h2>
-      <p class="section-subtitle">
-        媽媽們真實的轉變故事，從「不敢教」到「孩子主動問」。
-      </p>
-    </div>
-
-    <div class="testimonial-grid">
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">M</div>
-        <div class="testimonial-name">Mandy</div>
-        <div class="testimonial-role">兩個孩子的媽媽</div>
-        <p class="testimonial-text">
-          那時剛生完二寶，對自己的金錢管理感到薄弱，缺乏自信。沛欣的溫暖讓我倍感安心，她說「妳一定會成長的，也能成為自己都羨慕的自己」，這讓我對未來充滿希望。
-        </p>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">媛</div>
-        <div class="testimonial-name">媛</div>
-        <div class="testimonial-role">5、6 歲孩子的媽媽</div>
-        <p class="testimonial-text">
-          最喜歡教練課可以無限地回播和複習，每次聽都會有不同的 A-ha moment！12 週過後，5、6 歲孩子就能自主安排零用錢，從大手大腳到精打細算。
-        </p>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">朵</div>
-        <div class="testimonial-name">朵</div>
-        <div class="testimonial-role">嬰幼兒媽媽</div>
-        <p class="testimonial-text">
-          雖然名稱是兒童財商課程，但內容不僅止於用在孩子，包含家庭財務規劃、退休生活提早規劃等等。所舉的例子也都很淺顯易懂，讓我收穫滿滿。
-        </p>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">涵</div>
-        <div class="testimonial-name">小涵</div>
-        <div class="testimonial-role">兒童財商學員</div>
-        <p class="testimonial-text">
-          當初是希望讓孩子早些建立金錢觀，沒想到這不僅僅是一場財商學習，更是一次對自我成長的探索。這堂課讓我明白，父母的成長與孩子的成長同樣重要。
-        </p>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">E</div>
-        <div class="testimonial-name">Elaine</div>
-        <div class="testimonial-role">三個孩子的媽媽</div>
-        <p class="testimonial-text">
-          開始課程幾個月後，孩子已經漸漸不再吵著要買東西。兒子在目標設定與延遲滿足上獲得成就感，他自豪地告訴我，自己是「存錢高手」，因為能忍住不花掉。
-        </p>
-      </div>
-      <div class="testimonial-card reveal">
-        <div class="testimonial-avatar">家</div>
-        <div class="testimonial-name">家庭學員</div>
-        <div class="testimonial-role">學齡兒媽媽</div>
-        <p class="testimonial-text">
-          自從參加課程後，我們家開始熱衷於討論金錢、投資和未來。與大兒子的對話也變得更有深度，能輕鬆地談論金錢話題。沛欣真的是我收到的最大禮物。
-        </p>
-      </div>
-    </div>
-
-    <!-- 影片見證 -->
-    <div class="section-title-group" style="margin-top: 90px;">
-      <span class="section-eyebrow">VIDEO TESTIMONIALS</span>
-      <h2 class="section-title">學員影片見證</h2>
-    </div>
-    <div class="video-testimonial-row">
-      <div class="video-testimonial reveal">
-        <iframe
-          src="https://www.youtube.com/embed/RHB5T4iuqHI?si=GgZ_2Si1kRehkVPv"
-          title="學員影片見證 1"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
-      </div>
-      <div class="video-testimonial reveal">
-        <iframe
-          src="https://www.youtube.com/embed/L2Au5PKd8hg?si=O1Vw5IuZg_qWpLFf"
-          title="學員影片見證 2"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -1437,8 +1814,8 @@ a { color: inherit; text-decoration: none; }
         <ul>
           <li><a href="#video">招生講座</a></li>
           <li><a href="#about">關於我</a></li>
-          <li><a href="#service">服務說明</a></li>
           <li><a href="#testimonial">學員見證</a></li>
+          <li><a href="#service">服務說明</a></li>
           <li><a href="#booking">預約諮詢</a></li>
         </ul>
       </div>
@@ -1499,6 +1876,29 @@ document.querySelectorAll('#navLinks a').forEach(a => {
 
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+});
+
+// 見證截圖燈箱
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxName = document.getElementById('lightboxName');
+
+document.querySelectorAll('.t-screenshot-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    lightboxImg.src = btn.dataset.img;
+    lightboxName.textContent = btn.dataset.name + ' 的真實心得（LINE 原文）';
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
 });
 </script>
 
