@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>總經決策系統 | Penny's Macro Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-50: #e6faf6;
+  --teal-100: #b3f0e6;
+  --teal-200: #66deca;
+  --teal-300: #1ac9ac;
+  --teal-400: #00b090;
+  --teal-500: #008f74;
+  --teal-600: #006e59;
+  --blue-50: #e8f4fd;
+  --blue-100: #b8dcf8;
+  --blue-200: #6db8f0;
+  --blue-300: #2a96e8;
+  --blue-400: #0077cc;
+  --blue-500: #005fa3;
+  --blue-600: #00477a;
+  --cyan-200: #67e8f9;
+  --cyan-300: #22d3ee;
+  --cyan-400: #06b6d4;
+  --amber-300: #fcd34d;
+  --amber-400: #f59e0b;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --ink: #0a1628;
+  --ink-80: #1a2b42;
+  --ink-60: #2d4464;
+  --ink-40: #4a6585;
+  --ink-20: #7a9ab8;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-hover: rgba(255,255,255,0.10);
+  --surface: rgba(10,22,40,0.85);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: rgba(255,255,255,0.9);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === BACKGROUND === */
+.bg-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, #050d1a 0%, #0a1628 40%, #071820 70%, #050d1a 100%);
+}
+.bg-orb {
+  position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.25; pointer-events: none; z-index: 0;
+}
+.orb-1 { width: 600px; height: 600px; background: var(--teal-400); top: -200px; right: -100px; }
+.orb-2 { width: 500px; height: 500px; background: var(--blue-400); bottom: -150px; left: -100px; }
+.orb-3 { width: 300px; height: 300px; background: var(--cyan-400); top: 40%; left: 30%; opacity: 0.12; }
+
+/* === LAYOUT === */
+.page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* === HEADER === */
+.header {
+  padding: 48px 0 36px;
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+  border-bottom: 1px solid var(--glass-border);
+  margin-bottom: 40px;
+}
+.header-left {}
+.header-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--teal-300); margin-bottom: 8px;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 42px); font-weight: 600;
+  background: linear-gradient(135deg, #fff 0%, var(--teal-200) 50%, var(--cyan-300) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1.15;
+}
+.header-sub { font-size: 14px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+.header-right { text-align: right; }
+.header-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: rgba(255,255,255,0.35);
+}
+.header-stats { display: flex; gap: 20px; margin-top: 12px; }
+.hstat { text-align: center; }
+.hstat-num { font-size: 24px; font-weight: 600; color: var(--teal-300); line-height: 1; }
+.hstat-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+/* === NAV TABS === */
+.nav-tabs {
+  display: flex; gap: 4px; margin-bottom: 32px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 4px; width: fit-content; flex-wrap: wrap;
+}
+.nav-tab {
+  padding: 8px 20px; border-radius: 8px; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.5); background: transparent;
+  transition: all 0.2s; white-space: nowrap;
+}
+.nav-tab:hover { color: rgba(255,255,255,0.8); background: var(--glass-hover); }
+.nav-tab.active { background: linear-gradient(135deg, var(--teal-500), var(--blue-500)); color: #fff; }
+
+/* === SECTION === */
+.section { display: none; }
+.section.active { display: block; }
+.section-header { margin-bottom: 24px; }
+.section-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.section-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-300); }
+.section-h2 { font-size: 20px; font-weight: 600; color: #fff; }
+.section-desc { font-size: 13px; color: rgba(255,255,255,0.4); padding-left: 20px; }
+
+/* === MONITOR SECTION === */
+.monitor-toolbar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+}
+.filter-select {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: rgba(255,255,255,0.8); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  outline: none;
+}
+.filter-select option { background: #0a1628; }
+.reset-btn {
+  background: transparent; border: 1px solid var(--glass-border);
+  color: rgba(255,255,255,0.5); font-family: 'DM Sans', sans-serif;
+  font-size: 12px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  transition: all 0.2s;
+}
+.reset-btn:hover { border-color: var(--teal-400); color: var(--teal-300); }
+
+.progress-wrap { margin-bottom: 24px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
+.progress-track { height: 3px; background: var(--glass); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--teal-400), var(--cyan-300)); border-radius: 2px; transition: width 0.4s ease; }
+
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 12px; margin-bottom: 28px; }
+.stat-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 14px 16px;
+}
+.stat-card-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.stat-card-num { font-size: 26px; font-weight: 600; color: var(--teal-300); line-height: 1; }
+
+.cat-group { margin-bottom: 24px; }
+.cat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: 10px; padding-left: 2px;
+}
+
+.indicator-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 16px 18px; margin-bottom: 8px;
+  transition: all 0.2s; cursor: default;
+}
+.indicator-card:hover { background: var(--glass-hover); border-color: rgba(255,255,255,0.18); }
+.indicator-card.done { opacity: 0.38; }
+.indicator-card.done .ind-name { text-decoration: line-through; }
+
+.ind-row1 { display: flex; align-items: flex-start; gap: 12px; }
+.ind-check { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid rgba(255,255,255,0.25); background: transparent; cursor: pointer; flex-shrink: 0; margin-top: 1px; accent-color: var(--teal-400); }
+.ind-body { flex: 1; min-width: 0; }
+.ind-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ind-name { font-size: 14px; font-weight: 500; color: #fff; }
+.freq-badge {
+  font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 99px;
+  letter-spacing: 0.05em; white-space: nowrap;
+}
+.freq-daily { background: rgba(239,68,68,0.2); color: var(--red-300); border: 1px solid rgba(239,68,68,0.25); }
+.freq-weekly { background: rgba(245,158,11,0.2); color: var(--amber-300); border: 1px solid rgba(245,158,11,0.25); }
+.freq-monthly { background: rgba(0,176,144,0.2); color: var(--teal-200); border: 1px solid rgba(0,176,144,0.25); }
+.freq-quarterly { background: rgba(0,119,204,0.2); color: var(--blue-200); border: 1px solid rgba(0,119,204,0.25); }
+
+.ind-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 8px; }
+.ind-threshold {
+  font-size: 11px; color: rgba(255,200,100,0.8);
+  background: rgba(245,158,11,0.08); border-left: 2px solid rgba(245,158,11,0.4);
+  padding: 5px 10px; border-radius: 0 6px 6px 0; margin-bottom: 8px; line-height: 1.5;
+}
+.ind-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-family: 'DM Mono', monospace;
+  color: var(--teal-300); text-decoration: none;
+  transition: color 0.2s;
+}
+.ind-link:hover { color: var(--cyan-200); }
+.ind-link::after { content: '↗'; font-size: 10px; }
+
+/* === ACTION SECTION === */
+.signal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 16px; }
+.signal-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 14px; padding: 20px; transition: all 0.25s;
+}
+.signal-card:hover { background: var(--glass-hover); transform: translateY(-2px); border-color: rgba(255,255,255,0.18); }
+
+.signal-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--teal-400); margin-bottom: 8px; letter-spacing: 0.1em;
+}
+.signal-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+
+.signal-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start; }
+.signal-row-label {
+  font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 4px;
+  white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+  letter-spacing: 0.05em;
+}
+.lbl-meaning { background: rgba(42,150,232,0.15); color: var(--blue-200); border: 1px solid rgba(42,150,232,0.2); }
+.lbl-read { background: rgba(0,176,144,0.15); color: var(--teal-200); border: 1px solid rgba(0,176,144,0.2); }
+.lbl-act { background: rgba(252,211,77,0.12); color: var(--amber-300); border: 1px solid rgba(252,211,77,0.2); }
+
+.signal-row-text { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.signal-row-text strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* === SOP CYCLE === */
+.cycle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 14px; margin-bottom: 32px; }
+.cycle-card {
+  border-radius: 14px; padding: 20px;
+  border: 1px solid;
+}
+.cycle-1 { background: rgba(42,150,232,0.08); border-color: rgba(42,150,232,0.2); }
+.cycle-2 { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); }
+.cycle-3 { background: rgba(0,176,144,0.08); border-color: rgba(0,176,144,0.2); }
+.cycle-4 { background: rgba(252,211,77,0.08); border-color: rgba(252,211,77,0.2); }
+
+.cycle-phase {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cycle-1 .cycle-phase { color: var(--blue-200); }
+.cycle-2 .cycle-phase { color: var(--red-300); }
+.cycle-3 .cycle-phase { color: var(--teal-200); }
+.cycle-4 .cycle-phase { color: var(--amber-300); }
+
+.cycle-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+.cycle-triggers { margin-bottom: 10px; }
+.cycle-trigger-label { font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.cycle-trigger-item { font-size: 12px; color: rgba(255,255,255,0.6); padding: 3px 0; }
+.cycle-trigger-item::before { content: '· '; }
+.cycle-actions { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; }
+.cycle-action-label { font-size: 10px; color: rgba(255,255,255,0.35); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.cycle-action-item { font-size: 12px; color: rgba(255,255,255,0.75); padding: 3px 0; }
+.cycle-action-item::before { content: '→ '; color: var(--teal-400); }
+
+/* === SCENARIO SECTION === */
+.scenario-tabs { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+.scen-tab {
+  padding: 8px 18px; border-radius: 8px; border: 1px solid var(--glass-border);
+  cursor: pointer; font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.5); background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.scen-tab:hover { color: rgba(255,255,255,0.8); }
+.scen-tab.active { background: linear-gradient(135deg, var(--teal-600), var(--blue-600)); color: #fff; border-color: transparent; }
+
+.scenario-content { display: none; }
+.scenario-content.active { display: block; }
+
+.scenario-intro {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
+}
+.scenario-intro-label { font-size: 11px; color: var(--teal-300); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; }
+.scenario-intro-text { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+.phase-timeline { display: flex; flex-direction: column; gap: 12px; }
+.phase-item {
+  display: grid; grid-template-columns: 160px 1fr;
+  gap: 16px; align-items: start;
+}
+.phase-left {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 10px; padding: 12px 14px;
+}
+.phase-period { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--teal-400); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.phase-name { font-size: 13px; font-weight: 600; color: #fff; }
+.phase-right {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.phase-flow { margin-bottom: 8px; }
+.phase-flow-label { font-size: 10px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.phase-flow-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.flow-tag {
+  font-size: 11px; padding: 3px 9px; border-radius: 99px;
+  background: rgba(0,176,144,0.15); color: var(--teal-200);
+  border: 1px solid rgba(0,176,144,0.2);
+}
+.flow-tag.exit { background: rgba(245,158,11,0.12); color: var(--amber-300); border-color: rgba(245,158,11,0.2); }
+.flow-tag.avoid { background: rgba(239,68,68,0.12); color: var(--red-300); border-color: rgba(239,68,68,0.2); }
+.phase-note { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; }
+
+/* === FOOTER === */
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 28px 0; margin-top: 60px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-text { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer-motto {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; color: rgba(255,255,255,0.35); font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .phase-item { grid-template-columns: 1fr; }
+  .signal-grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .header-right { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-eyebrow">Macro Intelligence Dashboard</div>
+      <div class="header-title">總經決策系統</div>
+      <div class="header-sub">危機預警 · 資金流向 · 行動手冊</div>
+    </div>
+    <div class="header-right">
+      <div class="header-date" id="today-date"></div>
+      <div class="header-stats">
+        <div class="hstat"><div class="hstat-num" id="h-total">18</div><div class="hstat-label">總指標</div></div>
+        <div class="hstat"><div class="hstat-num" id="h-done">0</div><div class="hstat-label">已完成</div></div>
+        <div class="hstat"><div class="hstat-num" id="h-pct">0%</div><div class="hstat-label">今日進度</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('monitor')">📡 每日監控</button>
+    <button class="nav-tab" onclick="showSection('action')">⚡ 危機訊號行動</button>
+    <button class="nav-tab" onclick="showSection('sop')">🔄 四階段 SOP</button>
+    <button class="nav-tab" onclick="showSection('scenario')">📋 情境手冊</button>
+  </div>
+
+  <!-- ① MONITOR -->
+  <div class="section active" id="sec-monitor">
+    <div class="section-header">
+      <div class="section-title-row"><div class="section-dot"></div><div class="section-h2">危機預警指標監控</div></div>
+      <div class="section-desc">每天打開勾選，追蹤18項關鍵總體經濟數據</div>
+    </div>
+
+    <div class="stats-row" id="stats-row"></div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>今日完成進度</span><span id="prog-text">0 / 18</span></div>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="monitor-toolbar">
+      <select class="filter-select" id="freq-filter" onchange="renderIndicators()">
+        <option value="all">全部頻率</option>
+        <option value="daily">每天</option>
+        <option value="weekly">每週</option>
+        <option value="monthly">每月</option>
+        <option value="quarterly">每季</option>
+      </select>
+      <button class="reset-btn" onclick="resetAll()">↺ 重置今日勾選</button>
+    </div>
+
+    <div id="indicator-list"></div>
+  </div>
+
+  <!-- ② ACTION -->
+  <div class="section" id="sec-action">
+    <div class="section-header">
+      <div class="section-title-row"><div class="section-dot"></div><div class="section-h2">危機訊號行動手冊</div></div>
+      <div class="section-desc">10種市場訊號出現時，富豪的解讀方式與行動原則</div>
+    </div>
+    <div class="signal-grid" id="signal-grid"></div>
+  </div>
+
+  <!-- ③ SOP -->
+  <div class="section" id="sec-sop">
+    <div class="section-header">
+      <div class="section-title-row"><div class="section-dot"></div><div class="section-h2">危機轉機四階段 SOP</div></div>
+      <div class="section-desc">每次市場循環都遵循相同結構——理解它，提前等待</div>
+    </div>
+    <div class="cycle-grid" id="cycle-grid"></div>
+    <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:18px 22px;margin-top:8px;">
+      <div style="font-size:11px;color:var(--teal-300);margin-bottom:8px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;">核心原則</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.8;">
+        錢從來不會消失，它只是快速移動到別的地方。<br>
+        理解資金流向，提前站在必經之路等待，這就是每次危機都能獲利的結構性優勢。<br>
+        <span style="color:rgba(255,255,255,0.85);font-style:italic;">「別人恐懼，我在學習。」</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ SCENARIO -->
+  <div class="section" id="sec-scenario">
+    <div class="section-header">
+      <div class="section-title-row"><div class="section-dot"></div><div class="section-h2">三大情境行動手冊</div></div>
+      <div class="section-desc">不同經濟環境下的資金流向與具體配置策略</div>
+    </div>
+    <div class="scenario-tabs">
+      <button class="scen-tab active" onclick="showScenario('recession')">📉 經濟衰退期</button>
+      <button class="scen-tab" onclick="showScenario('stagflation')">🔥 停滯性通膨</button>
+      <button class="scen-tab" onclick="showScenario('hike')">📈 升息緊縮期</button>
+    </div>
+    <div id="scenario-panel"></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-text">Penny's Macro Intelligence System · 個人專用，請勿作為投資建議</div>
+    <div class="footer-motto">"別人恐懼，我在學習。"</div>
+  </div>
+</div>
+
+<script>
+// ── DATE ──────────────────────────────────────────────
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+// ── INDICATORS DATA ───────────────────────────────────
+const INDICATORS = [
+  { freq:'daily', cat:'市場情緒',   name:'VIX 波動率指數',          desc:'衡量市場恐慌程度，最即時的崩盤前兆。VIX 越高代表投資人越恐慌。',       threshold:'20以下正常；30警戒；40以上=恐慌爆發，開始分批買進', url:'https://finance.yahoo.com/quote/%5EVIX/', label:'Yahoo Finance – VIX' },
+  { freq:'daily', cat:'市場情緒',   name:'S&P 500 / 那斯達克走勢',  desc:'大盤方向是最直接的市場晴雨表，搭配 VIX 判斷是恐慌性拋售還是基本面惡化。', threshold:'連續急跌 + VIX暴漲 = 雙重確認恐慌區', url:'https://finance.yahoo.com/quote/%5EGSPC/', label:'Yahoo Finance – S&P500' },
+  { freq:'daily', cat:'利率市場',   name:'USD SOFR 利率',           desc:'短期美元資金市場利率，突然暴衝代表金融系統出現流動性問題，最早期危機訊號。', threshold:'單日暴衝至4.5%以上 = 嚴重金融危機可能性，立刻縮減部位', url:'https://fred.stlouisfed.org/series/SOFR', label:'FRED – SOFR' },
+  { freq:'daily', cat:'大戶動向',   name:'選擇權異常交易量',         desc:'大戶預判股票大漲或大跌時會先動選擇權。交易量突然爆增=即將大波動。',  threshold:'特定個股選擇權量突然暴增 = 大戶已在提前布局', url:'https://marketchameleon.com/', label:'Market Chameleon' },
+  { freq:'daily', cat:'大戶動向',   name:'個股選擇權鏈（Put/Call比值）', desc:'查看各標的 call/put 未平倉量，判斷市場方向偏多或偏空。', threshold:'Put/Call 比值突然升高 = 市場整體偏向避險', url:'https://finance.yahoo.com/', label:'Yahoo Finance – Options' },
+  { freq:'weekly', cat:'就業數據',  name:'美國首次申請失業救濟人數',  desc:'美勞工部每週四8:30 EST公布。連續增加=企業開始裁員，消費即將放緩，衰退起點。', threshold:'連續4週超過30萬件 = 正式進入衰退狀態，立刻提高現金', url:'https://www.dol.gov/', label:'DOL 官方（週四公布）' },
+  { freq:'weekly', cat:'信用市場',  name:'高收益債利差（High Yield OAS）', desc:'高風險公司債與國債的利率差。暴增代表企業違約風險升高，金融危機擴散訊號。', threshold:'3-4%正常；4-6%承壓；超過6% = 崩潰風險；歷史危機時曾超10%', url:'https://tradingeconomics.com/united-states/bofa-merrill-lynch-us-high-yield-option-adjusted-spread-fed-data.html', label:'Trading Economics – HY Spread' },
+  { freq:'weekly', cat:'融資動向',  name:'NYSE Margin Debt（融資餘額）', desc:'投資人借錢買股的總額。快速下降=市場開始撤資，明確的 Risk Off 訊號。', threshold:'Margin Debt急降 + 現金餘額同步上升 = 投資人已進入避險模式', url:'https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics', label:'FINRA – Margin Statistics' },
+  { freq:'weekly', cat:'大戶動向',  name:'內線交易申報（Insider Trading）', desc:'公司高層或大股東買賣自家股票須向 SEC 申報。大量買進=利多；大量賣出=警訊。', threshold:'內部人連續大量買進 = 提前卡位；連續大量賣出 = 考慮減碼', url:'https://openinsider.com/', label:'Open Insider' },
+  { freq:'monthly', cat:'製造業景氣', name:'ISM 製造業 PMI',        desc:'製造業景氣的領先指標，華爾街最重要危機判斷依據之一。', threshold:'50以上=擴張；跌破45並持續3個月 = 全球經濟危機實體化', url:'https://tradingeconomics.com/united-states/manufacturing-pmi', label:'Trading Economics – PMI' },
+  { freq:'monthly', cat:'利率市場',  name:'殖利率曲線（10年-2年利差）', desc:'長短期利率倒掛=衰退預告片（未來6-18個月）；快速從倒掛恢復=衰退即將確認。', threshold:'倒掛後快速正常化（從負值轉正）= 衰退幾乎確定發生', url:'https://fred.stlouisfed.org/series/T10Y2Y', label:'FRED – T10Y2Y' },
+  { freq:'monthly', cat:'就業數據',  name:'Sahm Rule 衰退指標',     desc:'失業率三個月移動平均比過去12個月低點高出0.5%即觸發。自1950年以來11次衰退全部命中。', threshold:'數值達到0.5或以上 = 衰退幾乎確認啟動', url:'https://fred.stlouisfed.org/series/SAHMREALTIME', label:'FRED – Sahm Rule' },
+  { freq:'monthly', cat:'綜合領先',  name:'Conference Board LEI 領先指標', desc:'整合10項獨立指標的複合指數，最全面的景氣轉折點預警工具。', threshold:'六個月年化下跌超過-4.2% + 擴散指數低於50 = 衰退訊號', url:'https://www.conference-board.org/topics/us-leading-indicators/', label:'Conference Board – LEI' },
+  { freq:'monthly', cat:'就業數據',  name:'非農就業報告 NFP（每月第一個週五）', desc:'最重要的月度就業數據，詳細呈現各行業就業增減，判斷勞動市場健康與否。', threshold:'連續兩月負成長 = 景氣惡化確認；若同時薪資成長放緩 = 消費力下滑', url:'https://www.bls.gov/news.release/empsit.toc.htm', label:'BLS 官方 – NFP' },
+  { freq:'monthly', cat:'大戶動向',  name:'Insider Monkey 內線追蹤',  desc:'整合多檔股票的內線交易紀錄，快速掃描被大量買進的標的，比 SEC 原始資料更易讀。', threshold:'短期內多位高層買進同一標的 = 強烈利多訊號', url:'https://www.insidermonkey.com/', label:'Insider Monkey' },
+  { freq:'quarterly', cat:'機構持倉', name:'13F 報告 — Dataroma',   desc:'每季公布頂尖機構與超級大戶的實際持倉。可看巴菲特、達利歐等頂尖投資人動向。', threshold:'與上季相比若頂尖機構大幅增持某板塊 = 提前佈局訊號', url:'https://www.dataroma.com/m/g/portfolio.php', label:'Dataroma – 13F' },
+  { freq:'quarterly', cat:'機構持倉', name:'13F 報告 — Stock Circle',  desc:'同為13F資料，介面直觀，適合快速掃描個別機構的完整持倉變化。', threshold:'季度持倉大幅增減超過20% = 機構對該標的態度明顯轉向', url:'https://stockcircle.com/', label:'Stock Circle – 13F' },
+  { freq:'quarterly', cat:'機構持倉', name:'內線交易原始資料 — SEC',   desc:'最權威來源。可直接查詢任何公司或內部人向 SEC 申報的原始 Form 4 資料。', threshold:'搜尋特定公司 Form 4，確認高層是否在特定時間點集中買賣', url:'https://www.sec.gov/', label:'SEC.gov – 官方' },
+];
+
+const FREQ_MAP = { daily:'每天', weekly:'每週', monthly:'每月', quarterly:'每季' };
+const FREQ_CLASS = { daily:'freq-daily', weekly:'freq-weekly', monthly:'freq-monthly', quarterly:'freq-quarterly' };
+let checked = {};
+
+function renderIndicators() {
+  const filter = document.getElementById('freq-filter').value;
+  const cats = {};
+  INDICATORS.forEach((d,i) => {
+    if (filter !== 'all' && d.freq !== filter) return;
+    if (!cats[d.cat]) cats[d.cat] = [];
+    cats[d.cat].push({d,i});
+  });
+  let html = '';
+  for (const cat in cats) {
+    html += `<div class="cat-group"><div class="cat-label">${cat}</div>`;
+    cats[cat].forEach(({d,i}) => {
+      const done = !!checked[i];
+      html += `<div class="indicator-card ${done?'done':''}" id="icard-${i}">
+        <div class="ind-row1">
+          <input type="checkbox" class="ind-check" ${done?'checked':''} onchange="toggle(${i},this.checked)">
+          <div class="ind-body">
+            <div class="ind-head">
+              <span class="ind-name">${d.name}</span>
+              <span class="freq-badge ${FREQ_CLASS[d.freq]}">${FREQ_MAP[d.freq]}</span>
+            </div>
+            <div class="ind-desc">${d.desc}</div>
+            <div class="ind-threshold">⚠ ${d.threshold}</div>
+            <a class="ind-link" href="${d.url}" target="_blank">${d.label}</a>
+          </div>
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+  document.getElementById('indicator-list').innerHTML = html;
+  updateStats();
+}
+
+function toggle(i, val) {
+  checked[i] = val;
+  const el = document.getElementById('icard-'+i);
+  if (el) el.classList.toggle('done', val);
+  updateStats();
+}
+
+function updateStats() {
+  const total = INDICATORS.length;
+  const done = Object.values(checked).filter(Boolean).length;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = done + ' / ' + total;
+  document.getElementById('h-total').textContent = total;
+  document.getElementById('h-done').textContent = done;
+  document.getElementById('h-pct').textContent = pct + '%';
+  const sr = document.getElementById('stats-row');
+  const daily = INDICATORS.filter(d=>d.freq==='daily').length;
+  sr.innerHTML = `
+    <div class="stat-card"><div class="stat-card-label">總指標數</div><div class="stat-card-num">${total}</div></div>
+    <div class="stat-card"><div class="stat-card-label">每日必看</div><div class="stat-card-num">${daily}</div></div>
+    <div class="stat-card"><div class="stat-card-label">今日完成</div><div class="stat-card-num">${done}</div></div>
+    <div class="stat-card"><div class="stat-card-label">完成進度</div><div class="stat-card-num">${pct}%</div></div>`;
+}
+
+function resetAll() { checked = {}; renderIndicators(); }
+
+// ── SIGNALS DATA ──────────────────────────────────────
+const SIGNALS = [
+  { num:'01', title:'長短期殖利率倒掛', meaning:'短期利率高於長期利率，資本市場提前判斷景氣將惡化。命中率超90%。', read:'把這視為衰退機率極高的提前警示燈。', act:'<strong>停止激進投資</strong>，開始提升防禦力。準備現金、美債、美元、黃金等高流動性資產。' },
+  { num:'02', title:'VIX 暴漲', meaning:'市場參與者對短期不確定性出現極端反應，恐懼情緒達到高點。', read:'恐懼衝到極限的瞬間，通常也是資產被非理性低估的時候。', act:'當VIX接近歷史高點，把提前準備好的現金<strong>分批投入</strong>市場。絕對不是一次 All in。' },
+  { num:'03', title:'資金回流避險資產', meaning:'危機發生時，資金快速從風險資產流向美元、美債、黃金。', read:'代表市場距離真正脫離危機還需更多時間。當避險潮快結束時，機會即將出現。', act:'<strong>降低風險資產曝險</strong>，配置部分避險資產以降低波動。同時等待避險潮結束的反轉訊號。' },
+  { num:'04', title:'賣空轟炸', meaning:'有勢力集中賣空特定股票或產業，讓價格急跌。', read:'高風險區間，但條件對了也可能出現軋空暴漲（Short Squeeze）大機會。', act:'平常<strong>盡量避開</strong>，只有出現明確反轉訊號與流動性重新流入時才參與。' },
+  { num:'05', title:'違約與違約率暴增', meaning:'企業與國家債務違約增加，信用市場開始緊縮。', read:'市場最脆弱、風險資產被壓到最低估值的時刻往往在此。', act:'<strong>避開高收益債（HY）</strong>，提高優質債券與現金比重。違約新聞不再造成市場衝擊時 = 機會點。' },
+  { num:'06', title:'美元指數暴漲', meaning:'全球資本回流美國，貨幣戰與全球流動性重組的訊號。', read:'美元極度強勢區間，往往代表全球風險資產進入低估區。', act:'美元強勢<strong>接近高點時</strong>，開始準備逆向佈局，降低美元資產比重，尋找重入風險資產時機。' },
+  { num:'07', title:'領先指標下滑', meaning:'預測未來景氣的指標持續下跌，景氣放緩機率越來越高。', read:'當下跌趨勢停止、出現反彈跡象時，就是資產重新配置的重要轉折點。', act:'下跌期間<strong>維持防禦配置</strong>，初期反彈階段開始提高風險資產比重。' },
+  { num:'08', title:'黑天鵝事件', meaning:'無法預測的超大型衝擊事件，如戰爭、疫情、大型事故等。', read:'市場初期反應很可能是過度恐慌，情緒化反應往往超越基本面。', act:'<strong>不是第一天衝進去</strong>，先觀察幾天市場反應，再分階段挑選被過度低估的優質資產進場。' },
+  { num:'09', title:'恐慌性拋售', meaning:'市場參與者情緒失控瘋狂賣出，導致價格暴跌。', read:'情緒性拋售往往讓資產跌破本質價值，提供絕佳買入機會。', act:'參考 <strong>Fear & Greed Index</strong> 等極端恐慌指標，搭配歷史估值，開始分批買進。' },
+  { num:'10', title:'雷曼時刻（系統性危機）', meaning:'足以衝擊整個金融系統的單一重大事件，如2008年雷曼兄弟倒閉。', read:'確保流動性永遠是第一優先。結構性危機後能存活的資產，通常成為下一輪週期贏家。', act:'危機<strong>穩定後</strong>，長期持有那些成功存活並重新領導市場的資產與指數。' },
+];
+
+function renderSignals() {
+  document.getElementById('signal-grid').innerHTML = SIGNALS.map(s => `
+    <div class="signal-card">
+      <div class="signal-num">訊號 ${s.num}</div>
+      <div class="signal-title">${s.title}</div>
+      <div class="signal-row"><span class="signal-row-label lbl-meaning">市場意義</span><span class="signal-row-text">${s.meaning}</span></div>
+      <div class="signal-row"><span class="signal-row-label lbl-read">富豪解讀</span><span class="signal-row-text">${s.read}</span></div>
+      <div class="signal-row"><span class="signal-row-label lbl-act">行動原則</span><span class="signal-row-text">${s.act}</span></div>
+    </div>`).join('');
+}
+
+// ── SOP CYCLE DATA ────────────────────────────────────
+const CYCLES = [
+  { cls:'cycle-1', phase:'第一階段', title:'預警期 🔵', triggers:['殖利率曲線出現倒掛','領先指標（LEI）持續下滑','VIX 開始緩步上升'], actions:['提高現金至20-30%','開始配置美債、美元、黃金','停止激進的成長股加碼'] },
+  { cls:'cycle-2', phase:'第二階段', title:'恐慌爆發期 🔴', triggers:['VIX 暴漲（30-40+）','恐慌性拋售出現','高收益債利差暴增至6%+'], actions:['開始分批買進優質資產','絕對不一次 All in','不相信新聞標題，看數據'] },
+  { cls:'cycle-3', phase:'第三階段', title:'底部築底期 🟢', triggers:['美元強勢見頂','違約率達到高峰','違約新聞不再造成市場衝擊'], actions:['大幅買進優質成長股與ETF','降低避險資產比重','留意央行政策轉向訊號'] },
+  { cls:'cycle-4', phase:'第四階段', title:'復甦反攻期 🟡', triggers:['LEI 領先指標開始反彈','恐慌指數（VIX）下降','央行啟動降息/財政刺激'], actions:['轉向積極型投資組合','加碼科技成長股、創新ETF','等大眾後知後覺湧入時獲利了結'] },
+];
+
+function renderCycles() {
+  document.getElementById('cycle-grid').innerHTML = CYCLES.map(c => `
+    <div class="cycle-card ${c.cls}">
+      <div class="cycle-phase">${c.phase}</div>
+      <div class="cycle-title">${c.title}</div>
+      <div class="cycle-triggers">
+        <div class="cycle-trigger-label">觸發訊號</div>
+        ${c.triggers.map(t=>`<div class="cycle-trigger-item">${t}</div>`).join('')}
+      </div>
+      <div class="cycle-actions">
+        <div class="cycle-action-label">行動原則</div>
+        ${c.actions.map(a=>`<div class="cycle-action-item">${a}</div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ── SCENARIO DATA ─────────────────────────────────────
+const SCENARIOS = {
+  recession: {
+    intro: '當 GDP 出現負成長、消費急速下滑時，多數人陷入恐慌——但這正是資金移動速度最快的時刻。真正理解資本主義結構的人，早就在等待這個瞬間。',
+    phases: [
+      { period:'衰退初期', name:'資金避險', into:['長期國債','超優質防禦股','現金','美元','黃金'], avoid:['成長股','加密貨幣','高收益債'], note:'恐慌來到最高點時，絕對不把錢放在風險資產裡。降息預期上升，債券成為最佳投資標的。' },
+      { period:'衰退中期', name:'等待轉折', into:['優質成長股（分批）','超優質ETF（分批）','中長期債券'], avoid:[], note:'央行與政府開始改變政策，降息與刺激訊號出現。富豪比所有人都更快察覺，開始大規模分批買入那些因暴跌而便宜的資產。' },
+      { period:'衰退尾聲', name:'積極進攻', into:['科技成長股','創新產業ETF','加密貨幣'], exit:['防禦型資產','債券'], note:'恐懼已消失，人心轉為積極進攻。大眾後知後覺湧入市場時，提前卡位的人實現資產爆炸式增長。' },
+    ]
+  },
+  stagflation: {
+    intro: '停滯性通膨最棘手之處：升息可能壓死經濟；降息可能讓物價失控。政策陷入兩難，但資金仍然會流向有跡可循的地方。',
+    phases: [
+      { period:'初期', name:'實體資產防禦', into:['原物料ETF（能源/金屬/農產品）','能源巨頭股','高股息股','黃金','美元'], avoid:['中間定位企業','純成長股'], note:'景氣差但供給不足，原油、天然氣、銅、鋰、農產品價格很難下跌。保護的不是紙上數字，是真實購買力。' },
+      { period:'中期', name:'穩定現金流', into:['民生必需消費股（可口可樂/P&G/J&J）','低波動高股息企業'], avoid:['過度積極配置'], note:'景氣再差，人還是得吃飯過生活。這類股票在此期間相對強勢，持續建立現金流，替下一輪行情準備彈藥。' },
+      { period:'後期', name:'政策轉向押注', into:['未來成長股','創新ETF','加密貨幣'], exit:['原物料倉位','黃金','美元'], note:'一旦央行轉向刺激經濟，把防禦資產獲利了結，重新轉進高成長資產。這個轉折瞬間，往往是下一輪大多頭第一波暴漲的起點。' },
+    ]
+  },
+  hike: {
+    intro: '升息初期新聞瘋狂製造恐懼，但金融富豪們永遠看的是金錢價值與未來收益之間關係的變化——錢只是移動到更安全、更有吸引力的地方。',
+    phases: [
+      { period:'升息初期', name:'最大化現金', into:['現金（最大化）','短期國債'], avoid:['成長股','加密貨幣','高估值股票','房地產'], note:'企業未來收益的現在價值急速下降。風險資產遭到拋售，現金與短期債券是最安全的位置。' },
+      { period:'升息中段', name:'買進低估資產', into:['中長期債券（分批）','高股息股','超優質價值股'], avoid:['激進加碼'], note:'中長期債券價格跌夠了，開始分批買進。因為只要下一個循環降息，債券價格就會爆炸性上漲。富豪把債券當資本利得工具，不只是領利息。' },
+      { period:'接近頂點', name:'積極布局底部', into:['觸底成長股（分批）','未來產業ETF'], exit:[], note:'當所有人都在高喊「最糟狀況」，央行政策方向哪怕只是稍微往寬鬆移動，市場就會出現爆發性上漲前兆。這時候果斷重新進場。' },
+    ]
+  }
+};
+
+function renderScenario(key) {
+  const s = SCENARIOS[key];
+  let html = `<div class="scenario-intro"><div class="scenario-intro-label">情境說明</div><div class="scenario-intro-text">${s.intro}</div></div>`;
+  html += '<div class="phase-timeline">';
+  s.phases.forEach(p => {
+    const intoTags = p.into.map(t=>`<span class="flow-tag">${t}</span>`).join('');
+    const exitTags = (p.exit||[]).map(t=>`<span class="flow-tag exit">出場: ${t}</span>`).join('');
+    const avoidTags = (p.avoid||[]).filter(t=>t).map(t=>`<span class="flow-tag avoid">避開: ${t}</span>`).join('');
+    html += `<div class="phase-item">
+      <div class="phase-left">
+        <div class="phase-period">${p.period}</div>
+        <div class="phase-name">${p.name}</div>
+      </div>
+      <div class="phase-right">
+        <div class="phase-flow">
+          <div class="phase-flow-label">資金流向</div>
+          <div class="phase-flow-tags">${intoTags}${exitTags}${avoidTags}</div>
+        </div>
+        <div class="phase-note">${p.note}</div>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('scenario-panel').innerHTML = html;
+}
+
+function showScenario(key) {
+  document.querySelectorAll('.scen-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderScenario(key);
+}
+
+// ── NAV ───────────────────────────────────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── INIT ──────────────────────────────────────────────
+renderIndicators();
+renderSignals();
+renderCycles();
+renderScenario('recession');
+</script>
+</body>
+</html>
